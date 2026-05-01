@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Batu Gunting Kertas</title>
+
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    margin-top: 50px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.batu { background: #38bdf8; }
+.gunting { background: #facc15; }
+.kertas { background: #22c55e; }
+
+#hasil {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.skor {
+    margin-top: 15px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎮 Batu Gunting Kertas</h1>
+
+<button class="batu" onclick="main('batu')">Batu ✊</button>
+<button class="gunting" onclick="main('gunting')">Gunting ✌️</button>
+<button class="kertas" onclick="main('kertas')">Kertas ✋</button>
+
+<div id="hasil"></div>
+<div class="skor" id="skor"></div>
+
+<script>
+let skorPlayer = 0;
+let skorKomputer = 0;
+
+function main(player) {
+    const pilihan = ["batu", "gunting", "kertas"];
+    const komputer = pilihan[Math.floor(Math.random() * 3)];
+
+    let hasil = "";
+
+    if (player === komputer) {
+        hasil = "⚖️ Seri!";
+    } else if (
+        (player === "batu" && komputer === "gunting") ||
+        (player === "gunting" && komputer === "kertas") ||
+        (player === "kertas" && komputer === "batu")
+    ) {
+        hasil = "🎉 Kamu Menang!";
+        skorPlayer++;
+    } else {
+        hasil = "😅 Kamu Kalah!";
+        skorKomputer++;
+    }
+
+    document.getElementById("hasil").innerHTML =
+        `Kamu: ${player} | Komputer: ${komputer} <br> ${hasil}`;
+
+    document.getElementById("skor").innerHTML =
+        `Skor → Kamu: ${skorPlayer} | Komputer: ${skorKomputer}`;
+}
+</script>
+
+</body>
+</html>

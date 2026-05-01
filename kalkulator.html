@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator Ziel</title>
+
+<style>
+body {
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+}
+
+.kalkulator {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+#layar {
+    width: 100%;
+    height: 50px;
+    margin-bottom: 10px;
+    font-size: 20px;
+    text-align: right;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+}
+
+button {
+    width: 60px;
+    height: 60px;
+    margin: 5px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.operator {
+    background: #38bdf8;
+    color: black;
+}
+
+.equal {
+    background: #22c55e;
+    color: white;
+}
+
+.clear {
+    background: #ef4444;
+    color: white;
+}
+</style>
+
+</head>
+<body>
+
+<div class="kalkulator">
+    <input type="text" id="layar" disabled>
+
+    <br>
+
+    <button onclick="tambah('7')">7</button>
+    <button onclick="tambah('8')">8</button>
+    <button onclick="tambah('9')">9</button>
+    <button class="operator" onclick="tambah('/')">÷</button>
+
+    <br>
+
+    <button onclick="tambah('4')">4</button>
+    <button onclick="tambah('5')">5</button>
+    <button onclick="tambah('6')">6</button>
+    <button class="operator" onclick="tambah('*')">×</button>
+
+    <br>
+
+    <button onclick="tambah('1')">1</button>
+    <button onclick="tambah('2')">2</button>
+    <button onclick="tambah('3')">3</button>
+    <button class="operator" onclick="tambah('-')">-</button>
+
+    <br>
+
+    <button onclick="tambah('0')">0</button>
+    <button class="clear" onclick="hapus()">C</button>
+    <button class="equal" onclick="hitung()">=</button>
+    <button class="operator" onclick="tambah('+')">+</button>
+
+</div>
+
+<script>
+function tambah(angka) {
+    document.getElementById("layar").value += angka;
+}
+
+function hapus() {
+    document.getElementById("layar").value = "";
+}
+
+function hitung() {
+    try {
+        document.getElementById("layar").value =
+            eval(document.getElementById("layar").value);
+    } catch {
+        alert("Input salah!");
+    }
+}
+</script>
+
+</body>
+</html>
